@@ -103,3 +103,10 @@
   .tall { block-size: min(480px, 75svh); }
   .head { padding: 0.8rem; }
 }
+
+.msg { white-space: pre-wrap; }
+.handoff {
+  align-self: flex-start; padding: 0.55em 1em; border-radius: var(--radius-sm); background: var(--color-brand); color: var(--color-on-brand);
+  font-size: 0.85rem; font-weight: 700; text-decoration: none;
+}
+.handoff:hover { filter: brightness(1.1); }

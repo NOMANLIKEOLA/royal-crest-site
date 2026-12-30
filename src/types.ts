@@ -17,4 +17,8 @@ export interface Truck {
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  /** Set on assistant replies that should offer a WhatsApp handoff */
+  handoff?: boolean;
+  /** The customer question that led to the handoff, used to pre-fill WhatsApp */
+  ask?: string;
 }

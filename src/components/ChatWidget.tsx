@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ChatMessage } from "@/types";
 import { messageLink, site, smsLink } from "@/config/site";
@@ -10,11 +10,15 @@ import s from "./ChatWidget.module.css";
 
 const GREETING: ChatMessage = {
   role: "assistant",
-  content: "Hi! I’m the Royal Crest assistant. Ask me about the trucks or how to reserve one online. If you’d rather talk to the team, use the links below.",
+  content: "Hi! I’m the Royal Crest assistant. I can answer questions about our trucks and how to reserve one online. For anything else, I’ll connect you with the team on WhatsApp.",
 };
 
 const FALLBACK = "I can’t reach the assistant right now. Please use the WhatsApp, text or call links below and the team will reply.";
+const BUSY = "You’re sending messages quickly. Please wait a minute and try again.";
 const HELLO = `Hi ${site.name}, I have a question about your trucks.`;
+
+const handoffText = (ask?: string) =>
+  ask ? `Hi ${site.name}, I was chatting with your website assistant. My question: "${ask.slice(0, 300)}"` : HELLO;
 
 const icon = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
@@ -80,15 +84,21 @@ export function ChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.filter((m) => m !== GREETING) }),
+        body: JSON.stringify({
+          messages: next.filter((m) => m !== GREETING).map(({ role, content }) => ({ role, content })),
+        }),
       });
-      const data = (await res.json().catch(() => ({}))) as { reply?: string };
+      if (res.status === 429) {
+        setMessages((m) => [...m, { role: "assistant", content: BUSY }]);
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; handoff?: boolean };
       if (!res.ok || !data.reply) throw new Error(`chat failed (${res.status})`);
       const reply = data.reply;
-      setMessages((m) => [...m, { role: "assistant", content: reply }]);
+      setMessages((m) => [...m, { role: "assistant", content: reply, handoff: data.handoff === true, ask: text }]);
     } catch (err) {
       console.error(err);
-      setMessages((m) => [...m, { role: "assistant", content: FALLBACK }]);
+      setMessages((m) => [...m, { role: "assistant", content: FALLBACK, handoff: true, ask: text }]);
     } finally {
       setPending(false);
     }
@@ -132,13 +142,20 @@ export function ChatWidget() {
                 <Option href={messageLink(HELLO)} icon={<WhatsAppIcon />} title="Chat on WhatsApp" note={`${site.whatsappDisplay} · fastest reply`} />
                 <Option href={smsLink(HELLO)} icon={<TextIcon />} title="Send a text message" note={site.phoneDisplay} />
                 <Option href={site.phoneHref} icon={<CallIcon />} title="Call us" note={site.phoneDisplay} />
-                <Option onClick={() => setView("assistant")} icon={<AssistantIcon />} title="Ask our assistant" note="Instant answers if the team is busy" />
+                <Option onClick={() => setView("assistant")} icon={<AssistantIcon />} title="Ask our assistant" note="Instant answers about our trucks" />
               </div>
             ) : (
               <>
                 <div className={s.log} ref={logRef} role="log" aria-live="polite">
                   {messages.map((m, i) => (
-                    <p key={i} className={`${s.msg} ${s[m.role]}`}>{m.content}</p>
+                    <Fragment key={i}>
+                      <p className={`${s.msg} ${s[m.role]}`}>{m.content}</p>
+                      {m.handoff && (
+                        <a className={s.handoff} href={messageLink(handoffText(m.ask))} target="_blank" rel="noreferrer">
+                          Continue on WhatsApp
+                        </a>
+                      )}
+                    </Fragment>
                   ))}
                   {pending && <p className={`${s.msg} ${s.assistant}`}>Typing…</p>}
                 </div>
@@ -148,7 +165,7 @@ export function ChatWidget() {
                     className={s.input}
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
-                    placeholder="Type your question"
+                    placeholder="Ask about our trucks"
                     aria-label="Your message"
                     maxLength={500}
                   />
