@@ -6,9 +6,9 @@ import { EASE } from "@/lib/motion";
 import s from "./Steps.module.css";
 
 const STEPS = [
-  { title: "Choose your truck", body: "Browse the photos and specs for every model year, then pick the one that fits your business." },
-  { title: "Reserve with a deposit", body: "Pay the fixed deposit by card through secure checkout. It takes a couple of minutes, from any device." },
-  { title: "We take it from here", body: "After your deposit, our team contacts you to confirm the details and complete the next steps." },
+  { title: "Choose your truck", body: "Browse the photos and details for every model year, then pick the one that fits your business." },
+  { title: "Message the team", body: "Ask your questions on WhatsApp, by text or by phone. Every truck has an inquiry button that starts the message for you." },
+  { title: "Confirm the details", body: "The team answers your questions and confirms availability and the next steps with you directly." },
 ];
 
 export function Steps() {
@@ -21,7 +21,7 @@ export function Steps() {
     <section id="how" className={s.section} aria-labelledby="how-title">
       <div className="wrap">
         <p className="eyebrow">How it works</p>
-        <h2 id="how-title" className="section-title">Three steps.<br />All of them online.</h2>
+        <h2 id="how-title" className="section-title">Three simple steps.<br />Start with one message.</h2>
 
         <div ref={ref} className={s.timeline}>
           <span className={s.track} aria-hidden />

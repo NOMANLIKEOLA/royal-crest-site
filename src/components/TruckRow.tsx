@@ -4,7 +4,7 @@ import type { PointerEvent } from "react";
 import { motion } from "framer-motion";
 import type { Truck } from "@/types";
 import { site } from "@/config/site";
-import { inquiryLink, viewingLink } from "@/lib/messages";
+import { inquiryLink } from "@/lib/messages";
 import { formatMiles, formatMoney, truckTitle } from "@/lib/format";
 import { EASE } from "@/lib/motion";
 import { PAINT_NAMES } from "@/tokens/tokens";
@@ -16,7 +16,7 @@ import s from "./TruckRow.module.css";
 
 const onRequest = (v: string | null) => v ?? "On request";
 
-export function TruckRow({ truck, onReserve }: { truck: Truck; onReserve: (t: Truck) => void }) {
+export function TruckRow({ truck }: { truck: Truck }) {
   const title = truckTitle(truck);
   const available = truck.status === "available";
 
@@ -46,7 +46,7 @@ export function TruckRow({ truck, onReserve }: { truck: Truck; onReserve: (t: Tr
       <div className={s.info}>
         <div className={s.badges}>
           <Badge>{truck.year}</Badge>
-          <Badge tone="brown">{available ? "Reserve online" : "Reserved"}</Badge>
+          <Badge tone="brown">{available ? "Available" : "Reserved"}</Badge>
         </div>
 
         <h3 className={s.title}>
@@ -55,7 +55,6 @@ export function TruckRow({ truck, onReserve }: { truck: Truck; onReserve: (t: Tr
         </h3>
 
         <dl className={s.specs}>
-          <div className={s.spec}><dt>Price</dt><dd>{truck.price ? formatMoney(truck.price) : "On request"}</dd></div>
           <div className={s.spec}><dt>Mileage</dt><dd>{formatMiles(truck.miles)}</dd></div>
           <div className={s.spec}><dt>Engine</dt><dd>{onRequest(truck.engine)}</dd></div>
           <div className={s.spec}><dt>Color</dt><dd>{onRequest(truck.color)}</dd></div>
@@ -64,22 +63,14 @@ export function TruckRow({ truck, onReserve }: { truck: Truck; onReserve: (t: Tr
         </dl>
 
         <div className={s.price}>
-          <span className={s.amount}>{formatMoney(site.depositUsd)}</span>
-          <span className={s.note}>deposit, paid securely online</span>
+          <span className={s.amount}>{truck.price ? formatMoney(truck.price) : "Ask for price"}</span>
+          <span className={s.note}>{truck.price ? "listed price" : "message the team"}</span>
         </div>
 
         <div className={s.actions}>
-          <Button variant="pay" disabled={!available} onClick={() => onReserve(truck)}>
-            {available ? `Reserve with ${formatMoney(site.depositUsd)}` : "Reserved"}
-          </Button>
-          <Button variant="ghost" href={inquiryLink(truck)}>Ask on WhatsApp</Button>
+          <Button variant="pay" href={inquiryLink(truck)}>Inquire on WhatsApp</Button>
+          <Button variant="ghost" href={site.phoneHref}>Call</Button>
         </div>
-
-        {available && (
-          <a className={s.quiet} href={viewingLink(truck)} target="_blank" rel="noreferrer">
-            Special circumstances? Request a viewing
-          </a>
-        )}
       </div>
     </motion.article>
   );

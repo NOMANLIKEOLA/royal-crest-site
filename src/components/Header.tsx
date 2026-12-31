@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "@/hooks/useTheme";
-import { site } from "@/config/site";
+import { messageLink, site } from "@/config/site";
 import { Button } from "./ui/Button";
 import s from "./Header.module.css";
 
@@ -38,7 +38,7 @@ export function Header() {
               </svg>
             )}
           </button>
-              <Button href="#inventory" variant="pay">Reserve<span className={s.long}> a truck</span></Button>
+          <Button href={messageLink(`Hi ${site.name}, I have a question about your trucks.`)} variant="pay">WhatsApp</Button>
         </div>
       </div>
     </header>

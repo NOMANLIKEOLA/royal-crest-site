@@ -3,15 +3,14 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Truck } from "@/types";
-import { site } from "@/config/site";
+import { messageLink, site } from "@/config/site";
 import { EASE } from "@/lib/motion";
-import { formatMoney } from "@/lib/format";
 import { CountUp } from "./CountUp";
 import { TruckArt } from "./TruckArt";
 import { Button } from "./ui/Button";
 import s from "./Hero.module.css";
 
-const WORDS = ["Reserve", "your", "Cascadia", "online."];
+const WORDS = ["Find", "your", "Cascadia", "today."];
 
 export function Hero({ trucks }: { trucks: Truck[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -21,9 +20,8 @@ export function Hero({ trucks }: { trucks: Truck[] }) {
   const showcase = trucks.find((t) => t.images.length > 0);
 
   const stats = [
-    { label: "Trucks available", value: trucks.filter((t) => t.status === "available").length, prefix: "" },
-    { label: "Model years", value: new Set(trucks.map((t) => t.year)).size, prefix: "" },
-    { label: "Fixed deposit", value: site.depositUsd, prefix: "$" },
+    { label: "Trucks available", value: trucks.filter((t) => t.status === "available").length },
+    { label: "Model years", value: new Set(trucks.map((t) => t.year)).size },
   ];
 
   return (
@@ -33,7 +31,7 @@ export function Hero({ trucks }: { trucks: Truck[] }) {
           Used Freightliner Cascadia sleepers
         </motion.p>
 
-        <h1 id="hero-title" className={s.title} aria-label="Reserve your Cascadia online.">
+        <h1 id="hero-title" className={s.title} aria-label="Find your Cascadia today.">
           {WORDS.map((w, i) => (
             <span key={w} className={s.word} aria-hidden>
               <motion.span
@@ -48,17 +46,13 @@ export function Hero({ trucks }: { trucks: Truck[] }) {
           ))}
         </h1>
 
-        <motion.p className={s.deposit} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7, ease: EASE }}>
-          <span className={s.pill}>{formatMoney(site.depositUsd)} deposit</span> secures yours today.
+        <motion.p className={s.lede} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.7, ease: EASE }}>
+          Browse our Freightliner Cascadia sleepers, model years 2021 to 2025. Every truck shows its photos and details. Message the team on WhatsApp, text or call whenever you’re ready.
         </motion.p>
 
-        <motion.p className={s.lede} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.68, duration: 0.7, ease: EASE }}>
-          Choose your truck, pay the deposit securely by card, and our team takes it from there.
-        </motion.p>
-
-        <motion.div className={s.cta} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.76, duration: 0.7, ease: EASE }}>
+        <motion.div className={s.cta} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.7, ease: EASE }}>
           <Button href="#inventory" variant="pay">Browse trucks</Button>
-          <Button href="#how" variant="ghost">How it works</Button>
+          <Button href={messageLink(`Hi ${site.name}, I have a question about your trucks.`)} variant="ghost">Message us on WhatsApp</Button>
         </motion.div>
 
         <motion.div className={s.stage} style={{ y }} initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.45, duration: 1, ease: EASE }}>
@@ -73,7 +67,7 @@ export function Hero({ trucks }: { trucks: Truck[] }) {
           {stats.map((st) => (
             <div key={st.label} className={s.stat}>
               <dt>{st.label}</dt>
-              <dd><CountUp to={st.value} prefix={st.prefix} /></dd>
+              <dd><CountUp to={st.value} /></dd>
             </div>
           ))}
         </dl>

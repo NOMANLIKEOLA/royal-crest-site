@@ -5,7 +5,7 @@ import type { Truck } from "@/types";
 import { TruckRow } from "./TruckRow";
 import s from "./Inventory.module.css";
 
-export function Inventory({ trucks, onReserve }: { trucks: Truck[]; onReserve: (t: Truck) => void }) {
+export function Inventory({ trucks }: { trucks: Truck[] }) {
   const [year, setYear] = useState<number | "all">("all");
 
   const years = useMemo(() => [...new Set(trucks.map((t) => t.year))].sort((a, b) => b - a), [trucks]);
@@ -16,8 +16,8 @@ export function Inventory({ trucks, onReserve }: { trucks: Truck[]; onReserve: (
       <div className="wrap">
         <div className={s.head}>
           <p className="eyebrow">The inventory</p>
-          <h2 id="inventory-title" className="section-title">Find your truck.<br />Reserve it in minutes.</h2>
-          <p className={s.sub}>Browse every truck, check the photos and specs, then secure it with a deposit online.</p>
+          <h2 id="inventory-title" className="section-title">Find your truck.<br />Ask us anything.</h2>
+          <p className={s.sub}>Browse every truck, check the photos and details, then message the team about the one you like.</p>
         </div>
 
         {years.length > 1 && (
@@ -32,7 +32,7 @@ export function Inventory({ trucks, onReserve }: { trucks: Truck[]; onReserve: (
 
         <p className={s.count} aria-live="polite">{shown.length} {shown.length === 1 ? "truck" : "trucks"}</p>
         <div className={s.list}>
-          {shown.map((t) => <TruckRow key={t.id} truck={t} onReserve={onReserve} />)}
+          {shown.map((t) => <TruckRow key={t.id} truck={t} />)}
         </div>
       </div>
     </section>

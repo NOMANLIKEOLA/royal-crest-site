@@ -8,11 +8,11 @@ const body = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "Royal Crest Autos | Reserve your truck online",
-  description: "Used Freightliner Cascadia sleepers from 2021 to 2025. $5,000 fixed down payment.",
+  title: "Royal Crest Autos | Used Freightliner Cascadia sleepers",
+  description: "Used Freightliner Cascadia sleepers, model years 2021 to 2025. Browse photos and details, then message the team on WhatsApp.",
   openGraph: {
     title: "Royal Crest Autos",
-    description: "Used Freightliner Cascadia sleepers from 2021 to 2025. $5,000 fixed down payment.",
+    description: "Used Freightliner Cascadia sleepers, model years 2021 to 2025.",
     siteName: "Royal Crest Autos",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630 }],

@@ -10,7 +10,7 @@ import s from "./ChatWidget.module.css";
 
 const GREETING: ChatMessage = {
   role: "assistant",
-  content: "Hi! I’m the Royal Crest assistant. I can answer questions about our trucks and how to reserve one online. For anything else, I’ll connect you with the team on WhatsApp.",
+  content: "Hi! I’m the Royal Crest assistant. I can answer questions about our trucks. For anything else, I’ll connect you with the team on WhatsApp.",
 };
 
 const FALLBACK = "I can’t reach the assistant right now. Please use the WhatsApp, text or call links below and the team will reply.";

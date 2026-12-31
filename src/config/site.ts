@@ -1,14 +1,10 @@
 export const site = {
   name: "Royal Crest Autos",
-  depositUsd: 5000, // display only; the charged amount is set in src/app/api/checkout/route.ts
-  phoneDisplay: "+1 (484) 509-1375",
+  phoneDisplay: "+1 (484) 509-1375", // normal texting and call line
   phoneHref: "tel:+14845091375",
-  smsNumber: "+14845091375", // normal texting and call line
+  smsNumber: "+14845091375",
   whatsappNumber: "12295825158", // digits only, no + sign
   whatsappDisplay: "+1 (229) 582-5158",
-  email: "[YOUR EMAIL]",
-  addressLines: ["[YOUR ADDRESS]", "[CITY, ST ZIP]"],
-  hours: "[HOURS]",
 } as const;
 
 /** Public web address, used inside WhatsApp messages. Set NEXT_PUBLIC_SITE_URL in .env.local and on Vercel. */
