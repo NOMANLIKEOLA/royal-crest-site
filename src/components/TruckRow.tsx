@@ -4,10 +4,10 @@ import type { PointerEvent } from "react";
 import { motion } from "framer-motion";
 import type { Truck } from "@/types";
 import { site } from "@/config/site";
-import { inquiryLink } from "@/lib/messages";
 import { formatMiles, formatMoney, truckTitle } from "@/lib/format";
 import { EASE } from "@/lib/motion";
 import { PAINT_NAMES } from "@/tokens/tokens";
+import { InquiryMenu } from "./InquiryMenu";
 import { PhotoGrid } from "./PhotoGrid";
 import { TruckArt } from "./TruckArt";
 import { Badge } from "./ui/Badge";
@@ -68,7 +68,7 @@ export function TruckRow({ truck }: { truck: Truck }) {
         </div>
 
         <div className={s.actions}>
-          <Button variant="pay" href={inquiryLink(truck)}>Inquire on WhatsApp</Button>
+          <InquiryMenu truck={truck} />
           <Button variant="ghost" href={site.phoneHref}>Call</Button>
         </div>
       </div>

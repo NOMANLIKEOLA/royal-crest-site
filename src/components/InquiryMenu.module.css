@@ -1,0 +1,38 @@
+.dialog {
+  inline-size: min(100% - 2rem, 420px); padding: 0; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  background: var(--color-surface); color: var(--color-text);
+}
+.dialog::backdrop { background: color-mix(in oklab, var(--color-ink) 70%, transparent); backdrop-filter: blur(4px); }
+.dialog[open] { animation: pop 0.35s var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+
+/* On phones the sheet sits near the bottom, within thumb reach */
+@media (max-width: 640px) {
+  .dialog { margin-block: auto max(0.75rem, env(safe-area-inset-bottom)); }
+}
+
+.panel { display: grid; gap: var(--space-4); padding: var(--space-5); }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.head strong { display: block; font-family: var(--font-display); font-size: 1.25rem; }
+.head span { font-size: 0.85rem; color: var(--color-muted); }
+.close {
+  flex: none; display: inline-grid; place-items: center; inline-size: 2.2rem; block-size: 2.2rem; padding: 0; cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: transparent; color: var(--color-text);
+}
+.close:hover { background: var(--color-surface-2); }
+
+.options { display: grid; gap: var(--space-2); }
+.option {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border); color: var(--color-text); text-decoration: none; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.option:hover { background: var(--color-surface-2); border-color: var(--color-brand); }
+.optionIcon { flex: none; display: grid; place-items: center; inline-size: 2.8rem; block-size: 2.8rem; border-radius: var(--radius-sm); background: var(--color-brand); color: var(--color-on-brand); }
+.optionText { display: grid; gap: 0.1rem; min-inline-size: 0; }
+.optionText strong { font-size: 1rem; }
+.optionText span { font-size: 0.82rem; color: var(--color-muted); }
+.fine { margin: 0; font-size: 0.8rem; color: var(--color-muted); }
+
+@media (hover: none) { .option:hover { background: transparent; border-color: var(--color-border); } }
