@@ -1,0 +1,50 @@
+.dialog {
+  position: fixed; inset: 0; inline-size: 100vw; block-size: 100vh; block-size: 100dvh;
+  max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: rgb(8 10 11 / 0.96); color: #fff;
+}
+.dialog::backdrop { background: transparent; }
+.dialog[open] { animation: fade 0.25s var(--ease-out); }
+@keyframes fade { from { opacity: 0; } }
+
+.track {
+  display: flex; block-size: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.track::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%; inline-size: 100%; display: grid; place-items: center;
+  scroll-snap-align: center; scroll-snap-stop: always; padding: 4.5rem 0.75rem 5.5rem;
+}
+.img {
+  max-inline-size: 100%; max-block-size: calc(100vh - 10rem); max-block-size: calc(100dvh - 10rem);
+  object-fit: contain; border-radius: var(--radius-sm); user-select: none; -webkit-user-drag: none;
+}
+
+.close, .nav {
+  position: absolute; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgb(255 255 255 / 0.14); color: #fff; backdrop-filter: blur(8px); transition: background 0.2s;
+}
+.close:hover, .nav:hover { background: rgb(255 255 255 / 0.28); }
+.close { inset-block-start: max(0.9rem, env(safe-area-inset-top)); inset-inline-end: 0.9rem; inline-size: 2.6rem; block-size: 2.6rem; }
+.count {
+  position: absolute; inset-block-start: max(1.1rem, env(safe-area-inset-top)); inset-inline-start: 0.9rem;
+  padding: 0.35em 0.9em; border-radius: 999px; background: rgb(255 255 255 / 0.14);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.nav { inset-block-start: 50%; translate: 0 -50%; inline-size: 3rem; block-size: 3rem; }
+.prev { inset-inline-start: 1rem; }
+.next { inset-inline-end: 1rem; }
+@media (hover: none) { .nav { display: none; } } /* phones swipe instead */
+
+.footer {
+  position: absolute; inset-inline: 0; inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: 0.7rem; padding-inline: 1rem; pointer-events: none;
+}
+.caption { margin: 0; font-size: 0.85rem; text-align: center; opacity: 0.85; }
+.dots { display: flex; gap: 0.5rem; pointer-events: auto; }
+.dot {
+  inline-size: 0.55rem; block-size: 0.55rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(255 255 255 / 0.35); transition: background 0.2s, transform 0.2s;
+}
+.dot[aria-current="true"] { background: #fff; transform: scale(1.35); }

@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { Lightbox } from "./LightBox";
 import s from "./PhotoGrid.module.css";
 
 interface Props {
@@ -9,37 +12,33 @@ interface Props {
 
 const SHOWN = 4; // one large photo + three small ones
 
-function Tile({ src, alt, main }: { src: string; alt: string; main?: boolean }) {
-  return (
-    <a className={`${s.tile} ${main ? s.main : ""}`} href={src} target="_blank" rel="noreferrer" aria-label={`Open photo: ${alt}`}>
-      <img className={s.photo} src={src} alt={alt} loading="lazy" decoding="async" />
-    </a>
-  );
-}
-
-/** Still photo layout, no sliding. Extra photos open in a native <details>. */
 export function PhotoGrid({ images, alt, fallback }: Props) {
+  const [open, setOpen] = useState<number | null>(null);
+
   if (images.length === 0) return <div className={s.empty}>{fallback}</div>;
-  const first = images.slice(0, SHOWN);
-  const rest = images.slice(SHOWN);
+
+  const shown = images.slice(0, SHOWN);
+  const hidden = images.length - shown.length;
 
   return (
     <div className={s.wrap}>
       <div className={s.grid}>
-        {first.map((src, n) => (
-          <Tile key={src} src={src} main={n === 0} alt={`${alt}, photo ${n + 1} of ${images.length}`} />
+        {shown.map((src, n) => (
+          <button
+            key={src}
+            type="button"
+            className={`${s.tile} ${n === 0 ? s.main : ""}`}
+            onClick={() => setOpen(n)}
+            aria-label={`View photo ${n + 1} of ${images.length} larger`}
+          >
+            <img className={s.photo} src={src} alt={`${alt}, photo ${n + 1} of ${images.length}`} loading="lazy" decoding="async" />
+            {n === 0 && images.length > 1 && <span className={s.hint}>{images.length} photos</span>}
+            {n === shown.length - 1 && hidden > 0 && <span className={s.overlay}>+{hidden}</span>}
+          </button>
         ))}
       </div>
-      {rest.length > 0 && (
-        <details className={s.more}>
-          <summary>View all {images.length} photos</summary>
-          <div className={s.grid}>
-            {rest.map((src, n) => (
-              <Tile key={src} src={src} alt={`${alt}, photo ${SHOWN + n + 1} of ${images.length}`} />
-            ))}
-          </div>
-        </details>
-      )}
+
+      {open !== null && <Lightbox images={images} alt={alt} start={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }

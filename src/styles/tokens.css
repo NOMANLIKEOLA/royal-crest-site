@@ -48,6 +48,7 @@
   --text-hero: clamp(3rem, 9vw, 7.5rem);
   --text-h2: clamp(2rem, 5vw, 3.5rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: 1.5rem; /* left and right page padding. Increase for more space */
 }
 
 :root[data-theme="light"] {
