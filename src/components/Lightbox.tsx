@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import s from "./Lightbox.module.css";
+import s from "./Lightboxx.module.css";
 
 interface Props {
   images: string[];
