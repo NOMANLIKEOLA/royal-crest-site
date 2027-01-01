@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Lightbox } from "./LightBox";
+import { Lightbox } from "./Lightbox";
 import s from "./PhotoGrid.module.css";
 
 interface Props {
