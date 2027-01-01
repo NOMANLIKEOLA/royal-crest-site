@@ -1,8 +1,8 @@
 "use client";
 
 import { useTheme } from "@/hooks/useTheme";
-import { messageLink, site } from "@/config/site";
-import { Button } from "./ui/Button";
+import { site } from "@/config/site";
+import { ContactMenu } from "./ContactMenu";
 import s from "./Header.module.css";
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -38,7 +38,9 @@ export function Header() {
               </svg>
             )}
           </button>
-          <Button href={messageLink(`Hi ${site.name}, I have a question about your trucks.`)} variant="pay">WhatsApp</Button>
+          <div className={s.contact}>
+            <ContactMenu>Chat<span className={s.long}> with us</span></ContactMenu>
+          </div>
         </div>
       </div>
     </header>
